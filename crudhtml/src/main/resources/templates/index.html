@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student CRUD</title>
+</head>
+<body>
+
+<h2>Student Form</h2>
+
+<form action="/save" method="post" th:object="${student}">
+    <input type="hidden" th:field="*{id}">
+
+    Name: <input type="text" th:field="*{name}"><br><br>
+    Email: <input type="text" th:field="*{email}"><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<h2>Student List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Action</th>
+    </tr>
+
+    <tr th:each="s : ${list}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.email}"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${s.id})}">Edit</a>
+            |
+            <a th:href="@{/delete/{id}(id=${s.id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
